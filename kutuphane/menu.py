@@ -5,6 +5,7 @@ from pathlib import Path
 
 from kutuphane.rapor import (
     ceza_metni,
+    en_cok_geciken_metni,
     gecikenler_metni,
     json_yaz,
     rapor_sozlugu,
@@ -16,6 +17,7 @@ MENU_METNI = """
 1) Geciken kitapları listele
 2) Üye cezası sorgula
 3) JSON rapor yaz
+4) En çok geciken üye
 0) Çıkış"""
 
 
@@ -36,6 +38,8 @@ def menu_calistir(kutuphane: Kutuphane, bugun: date) -> None:
                 print(f"Rapor yazıldı: {dosya_adi}")
             except OSError as hata:
                 print(f"Dosya yazılamadı: {hata}")
+        elif secim == "4":
+            print(en_cok_geciken_metni(kutuphane, bugun))
         elif secim == "0":
             print("Görüşmek üzere!")
             break

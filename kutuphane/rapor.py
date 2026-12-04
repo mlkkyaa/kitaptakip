@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from kutuphane.cekirdek import (
+    en_cok_geciken,
     gecikenler,
     gecikme_gunu,
     odunc_cezasi,
@@ -46,6 +47,16 @@ def ceza_metni(kutuphane: Kutuphane, uye_id: str, bugun: date) -> str:
         return f"{uye_id} numaralı üye bulunamadı."
     toplam = uye_toplam_cezasi(kutuphane.odunclar, uye_id, bugun)
     return f"{uye.tam_ad()} ({uye_id}) toplam ceza: {toplam} TL"
+
+
+def en_cok_geciken_metni(kutuphane: Kutuphane, bugun: date) -> str:
+    """En çok geciken üyeyi anlatan metni döndürür (serbest ek özellik)."""
+    sonuc = en_cok_geciken(kutuphane.odunclar, bugun)
+    if sonuc is None:
+        return "Geciken üye yok."
+    uye_id, gun = sonuc
+    uye = kutuphane.uyeler[uye_id]
+    return f"En çok geciken üye: {uye.tam_ad()} ({uye_id}) - toplam {gun} gün"
 
 
 def rapor_sozlugu(kutuphane: Kutuphane, bugun: date) -> dict[str, Any]:

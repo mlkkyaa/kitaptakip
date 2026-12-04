@@ -45,3 +45,19 @@ def uye_toplam_cezasi(odunclar: list[Odunc], uye_id: str, bugun: date) -> Decima
         if odunc.uye_id == uye_id:
             toplam += odunc_cezasi(odunc, bugun)
     return toplam
+
+
+def en_cok_geciken(odunclar: list[Odunc], bugun: date) -> tuple[str, int] | None:
+    """Toplam gecikme günü en fazla olan üyeyi (uye_id, gün) olarak döndürür.
+
+    Hiç gecikme yoksa None döner.
+    """
+    toplamlar: dict[str, int] = {}
+    for odunc in odunclar:
+        gun = gecikme_gunu(odunc.alis_tarihi, bugun)
+        if gun > 0:
+            toplamlar[odunc.uye_id] = toplamlar.get(odunc.uye_id, 0) + gun
+    if not toplamlar:
+        return None
+    uye_id = max(toplamlar, key=lambda anahtar: toplamlar[anahtar])
+    return uye_id, toplamlar[uye_id]

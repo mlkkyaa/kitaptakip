@@ -9,6 +9,7 @@ from kutuphane.menu import menu_calistir
 from kutuphane.rapor import (
     atlanan_metni,
     ceza_metni,
+    en_cok_geciken_metni,
     gecikenler_metni,
     json_yaz,
     rapor_sozlugu,
@@ -25,6 +26,9 @@ def arguman_ayristirici() -> argparse.ArgumentParser:
     ayristirici.add_argument("--gecikenler", action="store_true", help="geciken kitapları listele")
     ayristirici.add_argument("--ceza", metavar="UYE_ID", help="bir üyenin toplam cezası")
     ayristirici.add_argument("--json", metavar="DOSYA", help="raporu JSON dosyasına yaz")
+    ayristirici.add_argument(
+        "--en-cok-geciken", action="store_true", help="en çok geciken üyeyi göster"
+    )
     return ayristirici
 
 
@@ -47,6 +51,9 @@ def main(argumanlar: list[str] | None = None) -> int:
         komut_verildi = True
     if secenekler.ceza:
         print(ceza_metni(kutuphane, secenekler.ceza.upper(), bugun))
+        komut_verildi = True
+    if secenekler.en_cok_geciken:
+        print(en_cok_geciken_metni(kutuphane, bugun))
         komut_verildi = True
     if secenekler.json:
         try:
