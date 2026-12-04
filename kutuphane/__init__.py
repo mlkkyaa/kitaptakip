@@ -1,0 +1,1 @@
+"""KitapTakip: üye, kitap ve ödünç kayıtlarını işleyen konsol uygulaması."""
